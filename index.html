@@ -5,38 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gerenciador Telegraph</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mut:#6b7280;--bd:#e3e6ea;--ac:#2563eb;--act:#fff;--ok:#15803d;--er:#b91c1c;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1f26;--tx:#e8eaed;--mut:#9aa3af;--bd:#2c333c;--ac:#5b8def;--act:#0b1220;--ok:#4ade80;--er:#f87171;color-scheme:dark}}
+:root{--bg:#f5f6fb;--card:#fff;--tx:#14171f;--mut:#6a7385;--bd:#e6e9f2;--ac:#6366f1;--ac2:#8b5cf6;--act:#fff;--ok:#16a34a;--er:#dc2626;--sh:0 1px 2px #1018280d,0 10px 28px #10182812;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f16;--card:#161a24;--tx:#eceef5;--mut:#8f98ab;--bd:#262c3a;--ac:#818cf8;--ac2:#a78bfa;--act:#0d0f16;--ok:#4ade80;--er:#f87171;--sh:0 1px 2px #0006,0 10px 30px #0007;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:18px 20px 0;max-width:900px;margin:auto}
-h1{margin:0 0 4px;font-size:1.4rem}
-header p{margin:0;color:var(--mut);font-size:.9rem}
-nav{display:flex;gap:6px;margin-top:16px;border-bottom:1px solid var(--bd)}
-nav button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--mut);font:inherit;cursor:pointer}
-nav button.on{color:var(--tx);border-color:var(--ac);font-weight:600}
-main{max-width:900px;margin:auto;padding:20px}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
-label{display:block;font-size:.85rem;color:var(--mut);margin:12px 0 4px}
-input,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
-textarea{min-height:340px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
-.btn{padding:9px 16px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
-.btn.p{background:var(--ac);color:var(--act);border-color:var(--ac);font-weight:600}
-.btn.s{padding:5px 10px;font-size:.85rem}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.post{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.post h3{margin:0;font-size:1.02rem}.post small{color:var(--mut)}
-.help{font-size:.84rem;color:var(--mut);line-height:1.7}
-.help code{background:var(--bg);padding:1px 5px;border-radius:4px}
-#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);padding:10px 18px;border-radius:999px;display:none;box-shadow:0 4px 18px #0003}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:340px;background:radial-gradient(60% 100% at 15% 0,color-mix(in srgb,var(--ac) 24%,transparent),transparent),radial-gradient(50% 100% at 88% 0,color-mix(in srgb,var(--ac2) 20%,transparent),transparent);pointer-events:none;z-index:-1}
+header{padding:32px 20px 0;max-width:900px;margin:auto}
+h1{display:flex;align-items:center;margin:0 0 6px;font-size:1.65rem;letter-spacing:-.02em}
+.logo{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-right:12px;font-size:1.15rem;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 18px color-mix(in srgb,var(--ac) 38%,transparent)}
+header p{margin:0;color:var(--mut);font-size:.95rem}
+nav{display:inline-flex;gap:4px;margin-top:22px;padding:4px;background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:var(--sh)}
+nav button{background:none;border:0;padding:8px 20px;border-radius:999px;color:var(--mut);font:inherit;font-size:.93rem;font-weight:500;cursor:pointer;transition:.2s}
+nav button:hover{color:var(--tx)}
+nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--act);font-weight:600;box-shadow:0 4px 12px color-mix(in srgb,var(--ac) 35%,transparent)}
+main{max-width:900px;margin:auto;padding:24px 20px 60px}
+section{display:none}section.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--sh)}
+label{display:block;font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--mut);margin:14px 0 6px}
+input,textarea{width:100%;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;transition:.15s}
+input:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
+textarea{min-height:360px;resize:vertical;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:200px}
+.btn{padding:10px 18px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:.93rem;font-weight:500;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--ac);transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--act);border-color:transparent;font-weight:600;box-shadow:0 6px 16px color-mix(in srgb,var(--ac) 32%,transparent)}
+.btn.p:hover{filter:brightness(1.07)}
+.btn.s{padding:6px 12px;font-size:.84rem;border-radius:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.post{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;transition:.2s}
+.post:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ac) 45%,var(--bd))}
+.post h3{margin:0;font-size:1.05rem;letter-spacing:-.01em}
+.post small{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--bg);color:var(--mut);font-size:.78rem}
+.help{font-size:.84rem;color:var(--mut);line-height:1.9}
+.help code{background:var(--bg);border:1px solid var(--bd);padding:1px 6px;border-radius:6px;font-size:.8rem}
+.tk{display:flex;gap:6px}.tk input{flex:1}
+.tk .btn{padding:8px 14px;white-space:nowrap}
+#msg{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--bd);padding:11px 20px;border-radius:999px;display:none;box-shadow:var(--sh);font-weight:500;z-index:9}
 #msg.ok{color:var(--ok)}#msg.er{color:var(--er)}
+@media (max-width:560px){header{padding-top:22px}nav{display:flex;width:100%}nav button{flex:1;padding:8px 6px}.post .acts{width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Gerenciador Telegraph</h1>
+  <h1><span class="logo">✎</span>Gerenciador Telegraph</h1>
   <p>Crie, edite e acompanhe suas postagens no telegra.ph</p>
   <nav>
     <button data-t="posts" class="on">Postagens</button>
@@ -74,7 +87,11 @@ textarea{min-height:340px;resize:vertical;font-family:ui-monospace,Menlo,Consola
     <div class="card">
       <b>Token de acesso</b>
       <label>Cole seu token (se já tiver conta)</label>
-      <input id="token" type="password" autocomplete="off">
+      <div class="tk">
+        <input id="token" type="password" autocomplete="off">
+        <button class="btn" id="verToken" type="button" title="Mostrar/ocultar token" aria-label="Mostrar ou ocultar token">👁</button>
+        <button class="btn" id="copiarToken" type="button">Copiar</button>
+      </div>
       <div class="acts"><button class="btn p" id="salvarToken">Salvar token</button></div>
     </div>
     <div class="card">
@@ -238,6 +255,14 @@ $('publicar').onclick=publicar;
 $('limpar').onclick=novo;
 $('criarConta').onclick=criarConta;
 $('salvarToken').onclick=()=>{store.set('tg_token',$('token').value.trim());aviso('Token salvo');aba('posts');carregar()};
+$('verToken').onclick=()=>{const i=$('token'),v=i.type==='password';i.type=v?'text':'password';$('verToken').textContent=v?'🙈':'👁'};
+$('copiarToken').onclick=()=>{
+  const t=$('token').value.trim();
+  if(!t)return aviso('Nenhum token para copiar','er');
+  const ok=()=>aviso('Token copiado');
+  const alt=()=>{const i=$('token'),tp=i.type;i.type='text';i.select();try{document.execCommand('copy');ok()}catch(e){aviso('Não foi possível copiar','er')}i.type=tp;i.blur()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,alt);else alt();
+};
 $('token').value=store.get('tg_token');
 $('autor').value=store.get('tg_autor');
 if(store.get('tg_token'))carregar();else{aba('conta');$('lista').innerHTML='<div class="card help">Configure seu token na aba Conta.</div>'}
